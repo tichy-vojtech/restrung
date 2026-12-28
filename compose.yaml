@@ -1,0 +1,49 @@
+# Local development and a full local stack.
+#
+#   docker compose up -d db               database only, the application runs with `pnpm dev`
+#   docker compose --profile app up --build   database, migrations and the production image
+
+name: restrung
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: restrung
+      POSTGRES_PASSWORD: restrung
+      POSTGRES_DB: restrung
+    ports:
+      - '127.0.0.1:${DB_PORT:-54320}:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready --username restrung --dbname restrung']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    profiles: [app]
+    build:
+      context: .
+      target: build
+    command: pnpm db:migrate
+    environment:
+      DATABASE_URL: postgres://restrung:restrung@db:5432/restrung
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    profiles: [app]
+    build: .
+    environment:
+      DATABASE_URL: postgres://restrung:restrung@db:5432/restrung
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:

@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+node_modules
+.nuxt
+.output
+.data
+.cache
+coverage
+docs
+*.md
+.env
+.env.*
+!.env.example
+Dockerfile
+compose.yaml

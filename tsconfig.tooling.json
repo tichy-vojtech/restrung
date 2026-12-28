@@ -1,0 +1,35 @@
+{
+  // Files that run in Node outside the Nuxt projects: tool configuration,
+  // integration tests and agent hook scripts.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "preserve",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+    "allowJs": true,
+    "checkJs": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "tsBuildInfoFile": "./.nuxt/cache/typecheck/tsconfig.tooling.tsbuildinfo",
+    "types": ["node"],
+    "paths": {
+      "#shared/*": ["./shared/*"]
+    }
+  },
+  "include": [
+    "*.config.ts",
+    "*.config.mjs",
+    "*.config.js",
+    "test/integration/**/*.ts",
+    ".claude/hooks/**/*.mjs"
+  ],
+  "exclude": ["nuxt.config.ts"]
+}

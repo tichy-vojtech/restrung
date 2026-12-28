@@ -24,6 +24,10 @@ playwright-report/
 test-results/
 storybook-static/
 
+# Local agent state
+.claude/settings.local.json
+.claude/.cc-writes/
+
 # Editors and operating systems
 .idea/
 .vscode/*

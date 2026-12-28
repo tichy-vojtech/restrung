@@ -2,7 +2,7 @@
 
 A personal journal for bowed-instrument strings. Record which strings were on which instrument, rate how they sounded and felt, and compare setups on a tone map.
 
-> **Status: planning.** The product brief and the first architecture decisions are written. Application code has not been started yet.
+> **Status: skeleton.** The project structure, checks, database migrations, Docker setup and CI are in place. Features are not implemented yet.
 
 ## Why
 
@@ -34,9 +34,29 @@ See the [product brief](docs/product-brief.md) for the full scope.
 
 The reasoning behind the main choices is recorded in [architecture decision records](docs/adr/README.md).
 
+## Getting started
+
+You need Node.js 26, pnpm and Docker.
+
+```bash
+cp .env.example .env
+pnpm install
+docker compose up -d db
+pnpm db:migrate
+pnpm dev
+```
+
+The application runs on http://localhost:3000. `GET /api/health` reports whether the database is reachable.
+
+| Task | Command |
+|---|---|
+| Lint, format check, types and tests | `pnpm check` |
+| Integration tests against the database | `pnpm test:integration` |
+| Full stack from the production image | `docker compose --profile app up --build` |
+
 ## How it is built
 
-Restrung is developed with AI coding agents working under explicit guardrails: written specifications, architecture decision records, lint-enforced layer boundaries, tests and CI. The workflow will be documented in this repository as the project grows.
+Restrung is developed with AI coding agents working under explicit guardrails: written specifications, architecture decision records, lint-enforced layer boundaries, hooks, tests and CI. See [the AI workflow](docs/ai-workflow.md) for what each guardrail does and where its limits are.
 
 ## License
 
