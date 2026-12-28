@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Nuxt and Nitro build output
+.nuxt/
+.output/
+.nitro/
+.data/
+.cache/
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Test and tooling output
+coverage/
+playwright-report/
+test-results/
+storybook-static/
+
+# Editors and operating systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
