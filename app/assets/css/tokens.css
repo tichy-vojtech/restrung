@@ -1,0 +1,101 @@
+/*
+ * Design tokens. Raw color values live in this file and nowhere else.
+ *
+ * Components never read these variables directly. They use the Tailwind utilities
+ * that main.css maps onto them (bg-canvas, text-fg, border-line, ...).
+ *
+ * test/unit/design-tokens.test.ts checks the contrast of every pair that is used
+ * together, in both themes. Add a pair there when you add a token.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --canvas: #fbf9f6;
+  --surface: #ffffff;
+  --surface-muted: #f3efe9;
+
+  /* Borders. The strong one marks the edge of a control and needs 3:1. */
+  --border: #ddd5ca;
+  --border-strong: #8a7f73;
+
+  /* Text */
+  --text: #1f1a17;
+  --text-muted: #5e554d;
+
+  /* Accent: the color of violin varnish */
+  --accent: #9a3d1c;
+  --accent-hover: #7f3116;
+  --on-accent: #ffffff;
+  --accent-text: #8a3518;
+
+  --focus: #1f5fbf;
+
+  /* Status */
+  --danger-solid: #b3261e;
+  --danger-solid-hover: #94201a;
+  --on-danger: #ffffff;
+  --danger-text: #a1241b;
+  --danger-surface: #fcecea;
+  --danger-border: #e5a9a3;
+
+  --success-text: #1e6b3a;
+  --success-surface: #e8f5ec;
+  --success-border: #9ccbab;
+
+  --warning-text: #7a4b00;
+  --warning-surface: #fff4dc;
+  --warning-border: #e6c580;
+
+  --info-text: #1f4f8f;
+  --info-surface: #eaf1fb;
+  --info-border: #a9c3e8;
+
+  /* Layers */
+  --overlay: rgb(31 26 23 / 0.5);
+  --elevation-raised: 0 10px 30px rgb(31 26 23 / 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --canvas: #171412;
+  --surface: #201c19;
+  --surface-muted: #2a2521;
+
+  --border: #3d362f;
+  --border-strong: #85796d;
+
+  --text: #f3eee8;
+  --text-muted: #b5aaa0;
+
+  --accent: #e08a5b;
+  --accent-hover: #eba078;
+  --on-accent: #1f120b;
+  --accent-text: #eba078;
+
+  --focus: #7fb0ff;
+
+  --danger-solid: #f2867c;
+  --danger-solid-hover: #f7a199;
+  --on-danger: #2b0a07;
+  --danger-text: #ffb4ab;
+  --danger-surface: #3a1a17;
+  --danger-border: #7a3630;
+
+  --success-text: #8fd6a6;
+  --success-surface: #15301f;
+  --success-border: #2f6b45;
+
+  --warning-text: #f2c46b;
+  --warning-surface: #3a2b0c;
+  --warning-border: #7a5b17;
+
+  --info-text: #a9c7f5;
+  --info-surface: #162741;
+  --info-border: #35578c;
+
+  --overlay: rgb(0 0 0 / 0.6);
+  --elevation-raised: 0 10px 30px rgb(0 0 0 / 0.5);
+}

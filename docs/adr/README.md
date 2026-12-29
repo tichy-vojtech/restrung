@@ -9,3 +9,4 @@ Each record describes one decision: the context, what was decided, the consequen
 | [0003](0003-hand-written-form-composable.md) | Hand-written form composable | Accepted |
 | [0004](0004-postgresql.md) | PostgreSQL as the database | Accepted |
 | [0005](0005-drizzle-orm.md) | Drizzle as the ORM | Accepted |
+| [0006](0006-ui-kit-tested-through-stories.md) | The UI kit is plain Vue and is tested through its stories | Accepted |

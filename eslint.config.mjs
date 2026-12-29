@@ -8,6 +8,9 @@ import withNuxt from './.nuxt/eslint.config.mjs';
  *   handler (server/api) -> service (server/services) -> repository (server/repositories)
  *
  * Only server/utils/container.ts wires the layers together.
+ *
+ * The UI kit in app/components/ui is plain Vue and knows nothing about Nuxt or the
+ * rest of the application. See docs/adr/0006-ui-kit-tested-through-stories.md.
  */
 
 const framework = {
@@ -45,6 +48,58 @@ const appCode = {
   message: 'Shared code must not depend on the client application.',
 };
 
+const outsideUiKit = {
+  group: [
+    '../**',
+    '~/**',
+    '~~/**',
+    '@/**',
+    '#imports',
+    '#app',
+    '#app/**',
+    '#components',
+    '#shared/**',
+    'nuxt',
+    'nuxt/*',
+    'vue-router',
+  ],
+  message: 'UI components are plain Vue. They import only their siblings, vue and reka-ui.',
+};
+
+// Nuxt auto-imports these. A UI component that relies on that breaks outside Nuxt (Storybook).
+const autoImportedGlobals = [
+  'ref',
+  'shallowRef',
+  'computed',
+  'reactive',
+  'readonly',
+  'toRef',
+  'toRefs',
+  'watch',
+  'watchEffect',
+  'onMounted',
+  'onBeforeUnmount',
+  'onUnmounted',
+  'nextTick',
+  'provide',
+  'inject',
+  'useId',
+  'useSlots',
+  'useAttrs',
+  'useTemplateRef',
+  'useRoute',
+  'useRouter',
+  'useFetch',
+  'useAsyncData',
+  'useState',
+  'useCookie',
+  'useHead',
+  'useNuxtApp',
+  'useRuntimeConfig',
+  'useColorMode',
+  'navigateTo',
+].map((name) => ({ name, message: 'Import it explicitly. UI components must work outside Nuxt.' }));
+
 // Nitro auto-imports are not import statements, so they are restricted as globals.
 const frameworkGlobals = [
   'defineEventHandler',
@@ -63,6 +118,14 @@ const frameworkGlobals = [
 ].map((name) => ({ name, message: 'Services must not depend on the framework or the container.' }));
 
 export default withNuxt(
+  {
+    name: 'restrung/vue',
+    files: ['**/*.vue'],
+    rules: {
+      // Optional props are typed with TypeScript. An explicit `undefined` default adds nothing.
+      'vue/require-default-prop': 'off',
+    },
+  },
   {
     name: 'restrung/boundaries/services',
     files: ['server/services/**/*.ts'],
@@ -83,6 +146,15 @@ export default withNuxt(
     files: ['app/**/*.{ts,vue}'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [serverCode, persistence] }],
+    },
+  },
+  {
+    // Comes after the app block and replaces its rule for the UI kit.
+    name: 'restrung/boundaries/ui-kit',
+    files: ['app/components/ui/**/*.{ts,vue}'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [outsideUiKit, serverCode, persistence] }],
+      'no-restricted-globals': ['error', ...autoImportedGlobals],
     },
   },
   {

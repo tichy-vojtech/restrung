@@ -2,7 +2,7 @@
 
 A personal journal for bowed-instrument strings. Record which strings were on which instrument, rate how they sounded and felt, and compare setups on a tone map.
 
-> **Status: skeleton.** The project structure, checks, database migrations, Docker setup and CI are in place. Features are not implemented yet.
+> **Status: foundation.** The project structure, checks, database migrations, Docker setup, CI, design tokens and the first UI kit components are in place. Features are not implemented yet.
 
 ## Why
 
@@ -29,6 +29,7 @@ See the [product brief](docs/product-brief.md) for the full scope.
 | Server | Nitro server routes inside the Nuxt app |
 | Database | PostgreSQL with Drizzle ORM |
 | Validation | Zod schemas shared between client and server |
+| Component workshop | Storybook, where every story also runs as a browser test |
 | Tests | Vitest, Playwright, automated accessibility checks |
 | Tooling | pnpm, Docker, GitHub Actions |
 
@@ -51,8 +52,12 @@ The application runs on http://localhost:3000. `GET /api/health` reports whether
 | Task | Command |
 |---|---|
 | Lint, format check, types and tests | `pnpm check` |
+| Component workshop on http://localhost:6006 | `pnpm storybook` |
+| Story tests in headless Chromium | `pnpm test:stories` |
 | Integration tests against the database | `pnpm test:integration` |
 | Full stack from the production image | `docker compose --profile app up --build` |
+
+The story tests need a browser. Install it once with `pnpm exec playwright install chromium-headless-shell`.
 
 ## How it is built
 

@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /*
+   * Only semantic colors exist. The default Tailwind palette is removed on purpose,
+   * so a class like bg-red-500 does not compile and every color goes through a token.
+   */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-fg: var(--accent-text);
+
+  --color-focus: var(--focus);
+
+  --color-danger: var(--danger-solid);
+  --color-danger-hover: var(--danger-solid-hover);
+  --color-on-danger: var(--on-danger);
+  --color-danger-fg: var(--danger-text);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-line: var(--danger-border);
+
+  --color-success-fg: var(--success-text);
+  --color-success-surface: var(--success-surface);
+  --color-success-line: var(--success-border);
+
+  --color-warning-fg: var(--warning-text);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-line: var(--warning-border);
+
+  --color-info-fg: var(--info-text);
+  --color-info-surface: var(--info-surface);
+  --color-info-line: var(--info-border);
+
+  --color-overlay: var(--overlay);
+
+  --shadow-raised: var(--elevation-raised);
+}
+
+@layer base {
+  body {
+    background-color: var(--canvas);
+    color: var(--text);
+  }
+
+  /* One focus indicator for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}

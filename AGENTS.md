@@ -18,24 +18,32 @@ Restrung is a personal journal for bowed-instrument strings, built with Nuxt, Po
 | Format | `pnpm format` |
 | Type check | `pnpm typecheck` |
 | Unit and component tests | `pnpm test` |
+| Story tests in a real browser | `pnpm test:stories` |
 | Integration tests (need the database) | `pnpm test:integration` |
+| Component workshop | `pnpm storybook` |
 | Create a migration from schema changes | `pnpm db:generate` |
 | Apply migrations | `pnpm db:migrate` |
 | Full local stack from the production image | `docker compose --profile app up --build` |
 
 Run `pnpm check` before you report a task as done.
 
+The story tests need headless Chromium. Install it once with `pnpm exec playwright install chromium-headless-shell`.
+
 ## Layout
 
 ```
-app/                  Vue application (pages, components, composables)
+app/                  Vue application (pages, layouts, components, composables)
+app/components/ui/    UI kit: plain Vue components with their stories
+app/assets/css/       design tokens and the Tailwind setup
 server/api/           HTTP handlers
 server/services/      business logic, plain TypeScript
 server/repositories/  Drizzle implementations of the interfaces that services define
 server/db/            schema, client and generated migrations
 server/utils/         container.ts, the composition root
 shared/               code used by both sides, mainly Zod schemas
+test/unit/            tests of project-wide rules, such as token contrast
 test/integration/     tests that need a running database
+.storybook/           Storybook and story test setup
 docs/                 product brief, decision records, workflow
 ```
 
@@ -51,6 +59,16 @@ The server has three layers: handler → service → repository.
 
 ESLint enforces these boundaries. If a rule blocks you, the design is wrong, not the rule. Do not disable it.
 
+## UI rules
+
+- **The UI kit is plain Vue.** A component in `app/components/ui/` imports only `vue`, `reka-ui` and its siblings, and imports them explicitly. Anything that needs Nuxt lives in `app/components/`.
+- **Behavior comes from Reka UI.** Do not hand-write focus trapping, keyboard navigation or positioning.
+- **Colors come from tokens.** Use the semantic utilities (`bg-surface`, `text-fg`, `border-line`, ...). Raw values live only in `app/assets/css/tokens.css`. The default Tailwind palette is removed.
+- **Stories document and test.** Documentation stories show the states of a component and have no `play` function. Behavior tests are separate `Test…` stories with a `play` function, hidden from the documentation page. Every component has a light and a dark overview. Any story fails on an accessibility violation or a Vue warning.
+- **Text is passed in.** UI kit components take labels as props and slots. They do not translate.
+
+To add a component, use the `new-component` skill in `.claude/skills/`.
+
 ## Conventions
 
 - TypeScript in strict mode. No `any`, no non-null assertions to silence the compiler.
@@ -58,6 +76,7 @@ ESLint enforces these boundaries. If a rule blocks you, the design is wrong, not
 - Validate every input at the API boundary with a Zod schema from `shared/schemas/`.
 - Every query for user data is scoped to the signed-in user. A new endpoint needs an integration test proving that one user cannot read another user's data.
 - Unit tests sit next to the code as `*.test.ts`. Service tests use in-memory fakes, not mocks of Drizzle.
+- Lint warnings fail the check. Fix them or change the rule in `eslint.config.mjs` with a reason.
 - Code, comments, commit messages and documentation are in English.
 - Commit messages follow Conventional Commits.
 - Formatting is Prettier's job. Do not hand-format.

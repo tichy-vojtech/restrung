@@ -60,6 +60,15 @@ jobs:
       - name: Unit and component tests
         run: pnpm test
 
+      - name: Install the browser for story tests
+        run: pnpm exec playwright install --with-deps chromium-headless-shell
+
+      - name: Story tests
+        run: pnpm test:stories
+
+      - name: Build Storybook
+        run: pnpm storybook:build
+
       - name: Apply migrations
         run: pnpm db:migrate
 

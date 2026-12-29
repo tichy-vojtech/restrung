@@ -19,7 +19,7 @@
     "skipLibCheck": true,
     "noEmit": true,
     "tsBuildInfoFile": "./.nuxt/cache/typecheck/tsconfig.tooling.tsbuildinfo",
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "paths": {
       "#shared/*": ["./shared/*"]
     }
@@ -29,6 +29,8 @@
     "*.config.mjs",
     "*.config.js",
     "test/integration/**/*.ts",
+    "test/unit/**/*.ts",
+    ".storybook/**/*.ts",
     ".claude/hooks/**/*.mjs"
   ],
   "exclude": ["nuxt.config.ts"]
